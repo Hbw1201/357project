@@ -1,0 +1,17 @@
+[Unit]
+Description=CPC357 SmartFarm read-only dashboard
+
+[Service]
+Type=simple
+WorkingDirectory=%h/357project/cloud/dashboard
+ExecStart=%h/357project/.venv/bin/python -I -B -u %h/357project/cloud/dashboard/server.py
+EnvironmentFile=%h/.config/smartfarm/dashboard.env
+Environment=DASHBOARD_HOST=127.0.0.1
+Environment=DASHBOARD_PORT=8080
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

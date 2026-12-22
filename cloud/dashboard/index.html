@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103e33">
+<meta name="description" content="SmartFarm local irrigation console for ESP8266 sensor readings, watering controls and Google Cloud records.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>SmartFarm · Irrigation</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/chart.js"></script><script defer src="/controls.js"></script><script defer src="/plant.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip"></a>
+<aside>
+ <a class="brand" href="#overview"><img src="/mark.svg" alt="" width="38" height="38">SmartFarm</a>
+ <nav aria-label="SmartFarm">
+  <small data-i="workspace"></small>
+  <a href="#overview"><span data-icon="grid"></span><span data-i="overview"></span></a>
+  <a href="#irrigation"><span data-icon="sliders"></span><span data-i="irrigation"></span></a>
+  <a href="#history"><span data-icon="db"></span><span data-i="log"></span></a>
+  <a href="#activity"><span data-icon="clock"></span><span data-i="activity"></span></a>
+  <small data-i="system"></small>
+  <a href="#device"><span data-icon="settings"></span><span data-i="deviceSettings"></span></a>
+  <button type="button" class="" id="system"><span data-icon="info"></span><span data-i="details"></span></button>
+ </nav>
+ <div class="railBottom">
+  <svg class="land" viewBox="0 0 220 168" aria-hidden="true">
+   <circle cx="156" cy="69" r="32" fill="#dfed8a" opacity=".78"/>
+   <path d="M0 86Q34 59 87 78T220 57V168H0Z" fill="#356853"/>
+   <path d="M0 126Q86 75 220 82V168H0Z" fill="#205342"/>
+   <g fill="none" stroke="#bedf9c" stroke-width=".8" opacity=".48">
+   <path d="M-70 170Q-4 99 220 81"/><path d="M-44 170Q5 100 220 86"/><path d="M-18 170Q14 101 220 91"/><path d="M8 170Q23 102 220 96"/><path d="M34 170Q32 103 220 101"/><path d="M60 170Q41 104 220 106"/><path d="M86 170Q50 105 220 111"/><path d="M112 170Q59 106 220 116"/><path d="M138 170Q68 107 220 121"/><path d="M164 170Q77 108 220 126"/><path d="M190 170Q86 109 220 131"/><path d="M216 170Q95 110 220 136"/>
+   </g>
+   <path d="M0 78Q130 114 168 168H0Z" fill="#124335"/>
+   <g fill="none" stroke="#b3d696" stroke-width=".8" opacity=".54">
+   <path d="M-2 78Q116 110 170 170"/><path d="M-2 85Q106 114 153 170"/><path d="M-2 92Q96 118 136 170"/><path d="M-2 99Q86 122 119 170"/><path d="M-2 106Q76 126 102 170"/><path d="M-2 113Q66 130 85 170"/><path d="M-2 120Q56 134 68 170"/><path d="M-2 127Q46 138 51 170"/><path d="M-2 134Q36 142 34 170"/><path d="M-2 141Q26 146 17 170"/><path d="M-2 148Q16 150 0 170"/>
+   </g>
+  </svg>
+  <div class="railStatus">
+   <div><span data-icon="chip"></span><b>NodeMCU ESP8266</b></div>
+   <p><i id="boardLed"></i><span id="station"></span></p>
+   <p><i id="cloudLed"></i><span id="cloudStatus"></span></p>
+  </div>
+ </div>
+</aside>
+<main id="main" tabindex="-1">
+ <header>
+  <div><h1 id="title"></h1><div class="meta" id="meta"></div></div>
+  <div class="tools">
+   <button type="button" class="btn danger" id="quickStop"><span data-icon="stop"></span><span data-i="stop"></span></button>
+   <button class="btn" id="lang"><span data-icon="globe"></span><span id="locale">中文</span></button>
+   <button class="btn iconBtn" id="sync" aria-label="Refresh"><span data-icon="refresh"></span></button>
+   <button type="button" class="btn primary" id="export"><span data-icon="download"></span><span data-i="export"></span></button>
+  </div>
+ </header>
+ <div id="replay" class="notice replay" hidden><span data-icon="film"></span><span data-i="demoNote"></span><a href="/" data-i="exitDemo"></a></div>
+ <div id="connection" class="notice" hidden><span data-icon="wifi"></span><span id="connectText"></span><a href="#device" data-i="setup"></a><a href="/?rehearsal=1" data-i="rehearse"></a></div>
+ <div id="notices" role="status" aria-live="polite"></div>
+ <section id="metrics" data-page="overview" aria-label="Sensor readings">
+  <article class="metric feature">
+   <svg class="plant" viewBox="0 0 200 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" data-state="unknown">
+    <defs>
+     <linearGradient id="leafLight" x1="0" y1="0" x2=".35" y2="1"><stop/><stop offset=".58"/><stop offset="1"/></linearGradient>
+     <linearGradient id="leafShade" x1=".15" y1="0" x2=".9" y2="1"><stop/><stop offset="1"/></linearGradient>
+     <linearGradient id="stalk" x1="0" y1="0" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="#b9efab" stroke-width=".8" opacity=".18">
+     <path d="M0 157Q48 134 99 151T220 141M0 164Q48 141 99 158T220 148M0 171Q48 148 99 165T220 155M0 178Q48 155 99 172T220 162M0 185Q48 162 99 179T220 169"/>
+    </g>
+    <g fill="none" stroke="url(#stalk)" stroke-linecap="round">
+     <path id="stem" stroke-width="4"/>
+     <path id="branches" stroke-width="2.5"/>
+    </g>
+    <g id="canopy"></g>
+   </svg>
+
+   <h2><span data-icon="soil"></span><span data-i="soil"></span><button id="about" aria-label="Calibration"><span data-icon="info"></span></button></h2>
+   <div class="reading"><b id="soilValue">—</b><small>%</small></div>
+   <div class="caption"><span id="soilWord"></span><span id="soilNote"></span></div>
+  </article>
+  <article class="metric panel temp">
+   <h2><span data-icon="temp"></span><span data-i="temp"></span></h2>
+   <div class="reading"><b id="tempValue">—</b><small>°C</small></div>
+   <div class="caption" id="tempNote"></div><div class="sparkBox" id="tempSpark"></div>
+  </article><article class="metric panel rh">
+   <h2><span data-icon="rh"></span><span data-i="rh"></span></h2>
+   <div class="reading"><b id="rhValue">—</b><small>%</small></div>
+   <div class="caption" id="rhNote"></div><div class="sparkBox" id="rhSpark"></div>
+  </article>
+ </section>
+ <div class="split" data-page="overview irrigation">
+  <section class="panel chart" data-page="overview">
+   <div class="bar"><h2 data-i="trend"></h2><div class="tabs" id="sources"></div></div>
+   <div class="chartTools"><div id="signals" role="group"></div><select id="windows" aria-label="Time range"></select></div>
+   <p id="cloudNote" hidden></p>
+   <div id="plot" tabindex="0" role="group">
+    <svg id="graph" aria-hidden="true"></svg><div id="empty" hidden></div>
+    <div id="cursor" hidden></div><div id="tooltip" hidden></div>
+   </div>
+   <div class="stats" id="stats"></div>
+  </section>
+  <form class="panel form" id="automation" data-page="irrigation">
+   <h2><span data-icon="sliders"></span><span data-i="watering"></span></h2>
+   <fieldset id="parameters">
+    <div class="tabs modes" id="formModes" role="group"><button type="button" data-mode="2"><span data-i="manual"></span></button><button type="button" data-mode="0"><span data-i="auto"></span></button><button type="button" data-mode="1"><span data-i="schedule"></span></button></div><p id="modeHint"></p>
+    <div class="fields">
+     <label><span data-i="dryAt"></span><span class="input"><input id="dry" type="number" required min="1" max="99" step="1"><b>%</b></span></label><label><span data-i="wetAt"></span><span class="input"><input id="wet" type="number" required min="2" max="100" step="1"><b>%</b></span></label>
+     <label><span data-i="maxRun"></span><span class="input"><input id="max" type="number" required min="5" max="3600" step="1"><b>s</b></span></label><label><span data-i="minGap"></span><span class="input"><input id="gap" type="number" required min="0" max="65535" step="1"><b>s</b></span></label>
+     <label><span data-i="dailyAt"></span><input id="start" type="time" required></label>
+     <label><span data-i="duration"></span><span class="input"><input id="dur" type="number" required min="5" max="3600" step="1"><b>s</b></span></label>
+    </div>
+    <div class="end"><button type="button" class="btn" id="resetForm"><span data-i="discard"></span></button><button class="btn primary" type="submit" id="save"><span data-icon="check"></span><span data-i="apply"></span></button></div>
+   </fieldset>
+   <p id="formNote" role="status"></p>
+  </form>
+  <section class="panel controls">
+   <div class="bar"><h2 data-i="control"></h2><a class="iconBtn" href="#irrigation" id="configure" aria-label="Irrigation settings"><span data-icon="sliders"></span></a></div>
+   <div id="pumpState">
+    <span class="pumpIcon"><span data-icon="pump"></span></span>
+    <div><small data-i="command"></small><strong id="pumpText">—</strong></div>
+    <div><small data-i="runtime"></small><strong id="run">--:--</strong></div>
+   </div>
+   <div class="between"><b data-i="mode"></b><span id="fault"></span></div>
+   <div class="tabs modes" id="modes" role="group"><button type="button" data-mode="2"><span data-i="manual"></span></button><button type="button" data-mode="0"><span data-i="auto"></span></button><button type="button" data-mode="1"><span data-i="schedule"></span></button></div>
+   <p id="controlHint"></p>
+   <div class="actions">
+    <button type="button" class="btn primary" id="on"><span data-icon="play"></span><span data-i="startPump"></span></button><button type="button" class="btn" id="off"><span data-icon="stop"></span><span data-i="stop"></span></button>
+   </div>
+   <div id="limits"></div>
+  </section>
+ </div>
+ <section class="panel tablePanel" data-page="overview history">
+  <div class="bar"><h2 id="tableName"></h2><a id="viewLog" href="#history"><span data-i="view"></span><span data-icon="arrow"></span></a>
+    <div class="historyTools"><div id="logSources" class="tabs"></div><select id="logWindows" aria-label="Time range"></select></div>
+  </div>
+  <div class="tableWrap"><table><thead><tr><th scope="col" data-i="stamp"></th><th scope="col" data-i="soil"></th><th scope="col" data-i="temp"></th><th scope="col" data-i="rh"></th><th scope="col" data-i="pump"></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="pager" id="pager" hidden><span id="span"></span><div><button type="button" class="btn" id="previous"><span data-i="prev"></span></button><button type="button" class="btn" id="next"><span data-i="next"></span></button></div></div>
+ </section>
+ <section data-page="activity" class="panel form"><div class="bar"><h2><span data-icon="clock"></span><span data-i="events"></span></h2><button type="button" class="btn" id="downloadEvents"><span data-icon="download"></span><span data-i="export"></span></button></div><p data-i="eventNote"></p><div id="events"></div></section>
+ <section data-page="device" class="deviceGrid">
+  <article class="panel form">
+   <h2><span data-icon="chip"></span><span data-i="board"></span></h2>
+   <form id="addressForm"><label><span data-i="address"></span><input type="text" id="host" inputmode="decimal" autocomplete="off" required maxlength="15"></label>
+    <button type="submit" id="connect" class="btn primary" data-i="connect"></button></form>
+   <p data-i="hostHint"></p><dl id="details"></dl>
+   <button type="button" class="btn" id="restart"><span data-icon="refresh"></span><span data-i="restart"></span></button>
+  </article>
+  <article class="panel form">
+   <h2><span data-icon="soil"></span><span data-i="calibration"></span></h2>
+   <p data-i="calHint"></p>
+   <div class="adc"><span data-i="raw"></span><strong id="adc">—</strong></div>
+   <div class="actions"><button type="button" class="btn" id="calDry"><span data-i="calDry"></span></button><button type="button" class="btn" id="calWet"><span data-i="calWet"></span></button></div>
+   <p class="secondary" data-i="calNote"></p>
+  </article>
+  <article class="panel form">
+   <h2><span data-icon="wifi"></span><span data-i="wifi"></span></h2>
+   <form id="wifiForm" autocomplete="off">
+    <div class="ssid"><label><span data-i="ssid"></span><input id="ssid" list="networks" maxlength="32" autocomplete="off" required></label>
+    <button type="button" class="btn" id="scan"><span data-icon="refresh"></span><span data-i="scan"></span></button><datalist id="networks"></datalist></div>
+    <label><span data-i="pass"></span><input type="password" id="pass" maxlength="64" autocomplete="new-password"></label>
+    <p data-i="wifiHint"></p>
+    <button class="btn" id="saveWifi" data-i="saveWifi" type="submit"></button>
+   </form>
+  </article>
+  <article class="panel form">
+   <h2><span data-icon="settings"></span><span data-i="hardware"></span></h2>
+   <form id="hardware">
+    <label><span data-i="relay"></span><select id="rly"><option value="0" data-i="high"></option><option value="1" data-i="low"></option></select></label>
+    <label class="check"><input id="level" type="checkbox"><span data-i="level"></span></label>
+    <p data-i="hardwareHint"></p>
+    <button type="submit" id="saveHardware" class="btn" data-i="apply"></button>
+   </form>
+  </article>
+  <p id="setupNote" class="notice" data-i="setupLock"></p>
+ </section>
+ <footer><span>SmartFarm <em></em> CPC357</span><span id="foot"></span><a href="/?rehearsal=1" id="preview" data-i="rehearse"></a></footer>
+</main>
+<dialog id="detail" aria-labelledby="dialogTitle">
+ <div class="bar"><h2 id="dialogTitle"></h2><button id="dismiss" class="iconBtn" aria-label="Close"><span data-icon="close"></span></button></div>
+ <div id="detailBody"></div>
+ <div class="end" id="confirmBar"><button type="button" class="btn" id="cancel"><span data-i="cancel"></span></button><button class="btn primary" id="confirm"></button></div>
+</dialog>
+</body></html>

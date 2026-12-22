@@ -1,0 +1,14 @@
+[Unit]
+Description=SmartFarm MQTT telemetry receiver
+
+[Service]
+WorkingDirectory=%h/357project/cloud/lab5-mqtt
+ExecStart=%h/357project/.venv/bin/python -I -B -u %h/357project/cloud/lab5-mqtt/Data_Ingest_Script.py
+EnvironmentFile=-%h/.config/smartfarm/ingest.env
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
