@@ -32,6 +32,12 @@ On 25 December 2026, the ESP8266 checked the probe every 3 seconds using tempora
 
 [108 local observations (CSV)](cloud/dashboard/evidence/relay-response-2026-12-25.csv) | [Test method and limits](cloud/dashboard/evidence/relay-response-2026-12-25.md)
 
+## Cloud recovery after a VM restart
+
+We reserved a static external IPv4 address and configured the MQTT receiver to start at boot. On 25 December 2026, we stopped the Google Cloud VM completely and started it again. The address stayed the same. MongoDB received three new readings about 30 seconds apart without a manual receiver start or another firmware upload. All three matched the local dashboard readings.
+
+[Three cloud readings (CSV)](cloud/dashboard/evidence/vm-restart-2026-12-25.csv) | [Restart procedure and results](cloud/dashboard/evidence/vm-restart-2026-12-25.md)
+
 ## How it works
 
 ```text

@@ -38,4 +38,6 @@ The [108 observations](relay-response-2026-12-25.csv) came from the local dashbo
 
 After the test, we started the VM and ran one copy of the receiver. A tagged MQTT message from the computer reached MongoDB without changing the count of board records. The seven-day history query returned 731 board records. All 12 readings from the earlier damp-tissue test matched the archive by timestamp, moisture, temperature, humidity and relay command.
 
-The VM's new external address differed from the broker address in the installed firmware. We left the firmware unchanged. No fresh direct transmission from the board was verified in this check. We then shut down the VM.
+The VM's temporary external address had changed. We left the firmware unchanged during this first check, so the PC message only confirmed the route from the computer to MongoDB. We then shut down the VM.
+
+Later that day, we reserved a static address and repeated the stop and start. The [follow-up test](vm-restart-2026-12-25.md) confirmed that the board resumed publishing automatically.

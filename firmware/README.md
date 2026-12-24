@@ -39,7 +39,9 @@ Compilation alone does not write to a device. With no local header, the firmware
 5. Rejoin the board's LAN, verify **Manual / Off**, then use the new OLED address for the dashboard. The board's HTTP controls are unauthenticated. Keep them on a trusted network. Do not expose them to the Internet.
 6. Calibrate the dry and wet points separately. Wait for stable readings, keep the probe connector dry and check that the percentage rises when the electrodes are damp. The probe reports a relative scale rather than volumetric soil water content.
 
-The serial monitor uses **115200 baud**. With MQTT configured, the board logs its runtime ID (`ESP8266-` followed by six uppercase hexadecimal digits) on connection. Use this ID for the history service. The board publishes every 30 seconds when connected. If a VM address changes, update the ignored header and rebuild. Automatic mode checks moisture every 3 seconds. Schedule mode requires time synchronisation and uses UTC+8.
+The serial monitor uses **115200 baud**. With MQTT configured, the board logs its runtime ID (`ESP8266-` followed by six uppercase hexadecimal digits) on connection. Use this ID for the history service. The board publishes every 30 seconds when connected. Automatic mode checks moisture every 3 seconds. Schedule mode requires time synchronisation and uses UTC+8.
+
+Keep the [static broker address](../cloud/lab5-mqtt/README.md) in the ignored `local.h`. With that address attached, stopping and starting the VM requires no firmware upload. If the broker address changes, update `MQTT_BROKER_IP`, rebuild and flash once, then update the desktop SSH profile's `host.txt`. The board does not queue readings while the VM is offline.
 
 ## Offline startup checks
 

@@ -27,6 +27,9 @@ shows a short On/Off cycle captured through the local bridge. The
 [108 local observations](evidence/relay-response-2026-12-25.csv) are a separate
 test record. Rehearsal continues to use the 12 cloud readings from 20 December.
 
+In a separate [VM restart test](evidence/vm-restart-2026-12-25.md), three fresh
+cloud records matched the live board after the VM resumed operation.
+
 ## Connect the board
 
 1. Keep pump power disconnected during setup. Use a trusted Wi-Fi network
@@ -86,7 +89,11 @@ managed SSH accounts, check the VM's access policy with its administrator.
    directory. In that directory also create `host.txt` with just the VM's IPv4
    address and `user.txt` with just the VM account name. Use UTF-8 plain text.
 4. Select **Cloud history** to view 1, 6, 24 or 168 hours of records. Current
-   cards keep showing the LAN board. If the VM address changes, update `host.txt`.
+   cards keep showing the LAN board. With a static VM address, keep `host.txt`
+   unchanged across stops and starts. Check that new timestamps appear in the
+   chart. The board's LAN address in **Device settings** is independent of the VM.
+   If the broker moves to a different address, update both `host.txt` and the
+   [firmware configuration](../../firmware/README.md).
    Verify a changed host key through the trusted console before replacing it.
 
 ## Run offline tests

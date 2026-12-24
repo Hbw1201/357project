@@ -4,6 +4,8 @@ The Lab 5 receiver subscribes to `iot` on the VM's local Mosquitto broker. The E
 
 ## VM setup
 
+For a stable broker endpoint on Compute Engine, reserve a regional static external IPv4 address on the VM before configuring the board and dashboard. The address stays attached when the VM stops. Check [address pricing](https://cloud.google.com/vpc/network-pricing) before reserving it. When retiring the deployment, stop the board from publishing before you detach and [release the address](https://docs.cloud.google.com/vpc/docs/reserve-static-external-ip-address).
+
 Use an isolated course network. The setup below assumes a Linux VM with systemd, Python 3.11+, a running Mosquitto 2.x broker, MongoDB Community Server and the MongoDB shell. Our demonstration used Google Compute Engine. Keep MongoDB and the history API bound to loopback. The coursework firmware uses **unencrypted** MQTT on TCP 1883. Do not expose an anonymous broker to the internet or reuse personal credentials. For a public deployment, the board and broker would both need a secured transport.
 
 1. Place the repository at `~/357project` on the VM. If using another location, update both user service files. On Ubuntu, install Python, the broker and the MQTT utilities with the following commands. Install [MongoDB Community Server and mongosh](https://www.mongodb.com/docs/manual/administration/install-community-linux/) for your distribution separately.
@@ -82,6 +84,8 @@ Use an isolated course network. The setup below assumes a Linux VM with systemd,
    ```
 
    For foreground debugging, stop that service first. With the credential variables set in the process environment if required, run `.venv/bin/python cloud/lab5-mqtt/Data_Ingest_Script.py`. The script itself does not load an environment file. User services require an active user manager. After a reboot or logout, check that the receiver and history service are running.
+
+   **Unattended startup.** The [VM restart test](../dashboard/evidence/vm-restart-2026-12-25.md) used a system service running under an unprivileged account. It started after Mosquitto and MongoDB without an interactive login. The user service above depends on the user manager. For a system service, adapt the unit to set `User=` to the deployment account, use absolute paths for that account in place of `%h`, order the receiver after `mosquitto.service` and `mongod.service`, and use `WantedBy=multi-user.target`. Enable only one receiver to avoid duplicate records.
 
 ## Verify the data path
 
