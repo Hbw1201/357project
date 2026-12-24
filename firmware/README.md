@@ -4,6 +4,14 @@ The NodeMCU reads a soil probe and a DHT11, updates an OLED, and drives a relay.
 
 ## Wiring and startup
 
+![SmartFarm wiring with a NodeMCU, a resistive probe, an OLED, a DHT11 and an active-high relay](smartfarm-wiring.svg)
+
+Follow the pin labels. The diagram shows electrical connections and simplifies the breadboard layout. The USB lead inset shows the connector as seen with the relay on the left.
+
+- **Sensors and display.** The soil interface uses white for VCC and grey for GND. The DHT11 uses white for VCC and black for GND. Both connect to the NodeMCU pins marked 3V and G. The OLED uses red for 3V and green for G. The soil interface's digital output (DO) is unused.
+- **Relay control.** D5 connects to S through a grey wire. The orange jumper links G to the inner blue rail. The power bank feeds the outer red rail from the left contact and the inner blue rail from the right contact. The relay's white (+) and black (−) leads connect to the red and blue rails respectively.
+- **Pump socket.** A purple wire runs from the red rail to COM. A separate grey wire connects NO to the socket's red lead. The green wire connects the blue rail to the socket's black lead. NC is unused. The pump was unplugged during the bench tests.
+
 | Module | NodeMCU pin | Notes |
 | --- | --- | --- |
 | Soil probe interface | A0 | Analogue output, within the board's A0 input range |
