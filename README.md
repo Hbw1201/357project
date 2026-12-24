@@ -24,6 +24,14 @@ Select points on the chart to replay 12 anonymised readings from a damp-tissue t
 
 [Recorded samples (CSV)](cloud/dashboard/evidence/soil-response-2026-12-20.csv) · [Test method and limitations](cloud/dashboard/evidence/soil-response-2026-12-20.md)
 
+## Automatic relay test
+
+On 25 December 2026, the ESP8266 checked the probe every 3 seconds using temporary thresholds of 20% and 40%. With the pump supply disconnected, the board first reported **On at 7%** and then **Off at 49%** about 3 seconds later. These observations came from the local dashboard bridge. A 30-second cloud reporting interval can miss a short cycle.
+
+![Moisture and relay command during the automatic test](cloud/dashboard/evidence/relay-response-2026-12-25.svg)
+
+[108 local observations (CSV)](cloud/dashboard/evidence/relay-response-2026-12-25.csv) | [Test method and limits](cloud/dashboard/evidence/relay-response-2026-12-25.md)
+
 ## How it works
 
 ```text

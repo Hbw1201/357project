@@ -19,6 +19,14 @@ open. Select a sample on the chart to replay the [12 recorded readings](evidence
 The device ID is anonymized. The soil reading rises from 0% to 50% and returns
 to 0%. Rehearsal controls are simulated. **Exit rehearsal** opens the live page.
 
+## Automatic relay test
+
+The [25 December test](evidence/relay-response-2026-12-25.md) used the live
+board with pump power disconnected. The [chart](evidence/relay-response-2026-12-25.svg)
+shows a short On/Off cycle captured through the local bridge. The
+[108 local observations](evidence/relay-response-2026-12-25.csv) are a separate
+test record. Rehearsal continues to use the 12 cloud readings from 20 December.
+
 ## Connect the board
 
 1. Keep pump power disconnected during setup. Use a trusted Wi-Fi network
