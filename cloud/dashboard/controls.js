@@ -84,7 +84,7 @@ function confirmAction(label,msg,fn){
 function actionError(code){
  const map={
   invalid:['Check the address and parameter ranges.','请检查地址和参数范围。'],
-  offline:['Board unreachable. Check its IP and firmware 0.1.1.','无法连接开发板，请检查 IP 和固件 0.1.1。'],
+  offline:['Board unreachable. Check the IP and firmware version (0.1.1 or 0.1.2).','无法连接开发板，请检查 IP 和固件版本（0.1.1 或 0.1.2）。'],
   blocked:['Command blocked. Check the mode, pump and water level.','指令被阻止，请检查模式、水泵和水位。'],
   busy:['The board is busy. Check its state first.','设备忙，请先核对状态。'],
   forbidden:['Use the local launcher to access controls.','请通过本机启动脚本访问控制。'],
@@ -147,8 +147,15 @@ async function send(key,data){
   record(key,rehearsal?'sim':['restart','wifi','cal'].includes(key)?'ack':'ok',data);showNotice(msg);
  }catch(e){
   const code=['offline','invalid','blocked','busy','storage','forbidden'].includes(e.message)?e.message:'unconfirmed';
-  if(!rehearsal&&key!=='host'&&['offline','unconfirmed'].includes(code))board=null;
-  record(key,code,data);showNotice(actionError(code),true);
+  let msg=actionError(code);
+  if(key==='host'){
+   if(host){
+    $('host').value=host;
+    msg+=say(' Previous address restored: ',' 已恢复原地址：')+host;
+   }
+   board=null;
+  }else if(!rehearsal&&['offline','unconfirmed'].includes(code))board=null;
+  record(key,code,data);showNotice(msg,true);
  }finally{
   pending=false;render();if(key==='scan')$('ssid').focus();
  }

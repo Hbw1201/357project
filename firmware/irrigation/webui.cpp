@@ -57,9 +57,9 @@ input,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(
 <h2>运行参数</h2>
 <div class="f2">
   <div><label>干点阈值 %（低于即开泵）</label><input id="dry" type="number" min="1" max="99"></div>
-  <div><label>湿点阈值 %（高于即停泵）</label><input id="wet" type="number" min="2" max="100"></div>
+  <div><label>湿点阈值 %（达到即停泵）</label><input id="wet" type="number" min="2" max="100"></div>
   <div><label>单次最长运行（秒）</label><input id="max" type="number" min="5" max="3600"></div>
-  <div><label>两次启动间隔（秒）</label><input id="gap" type="number" min="0" max="86400"></div>
+  <div><label>两次启动间隔（秒）</label><input id="gap" type="number" required min="0" max="65535"></div>
   <div><label>工作模式</label><select id="mode"><option value="0">湿度自动</option><option value="1">每日定时</option><option value="2" selected>仅手动</option></select></div>
   <div><label>定点启动时间</label><input id="start" type="time"></div>
   <div><label>定时时长（秒）</label><input id="dur" type="number" min="5" max="3600"></div>
@@ -86,7 +86,7 @@ input,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(
 
 <script>
 const $=id=>document.getElementById(id);
-let loadedMode=null;
+let loadedMode=null,loadedRelay=null;
 function fmt(sec){sec=sec|0;if(sec>=3600)return (sec/3600|0)+"时"+((sec%3600)/60|0)+"分";if(sec>=60)return (sec/60|0)+"分"+(sec%60)+"秒";return sec+"秒";}
 async function tick(){
   try{
@@ -102,17 +102,23 @@ async function tick(){
     if(loadedMode!==s.mode){
       $('dry').value=s.cdry;$('wet').value=s.cwet;$('max').value=s.cmax;$('gap').value=s.cgap;
       $('mode').value=s.mode;$('start').value=s.start;$('dur').value=s.dur;$('lv').checked=(s.lv==1);$('rly').value=s.rly;
-      loadedMode=s.mode;$('saveParams').disabled=false;}
+      loadedMode=s.mode;loadedRelay=s.rly;$('saveParams').disabled=false;}
   }catch(e){loadedMode=null;$('saveParams').disabled=true;$('msg').textContent='连接失败';}
 }
 setInterval(tick,2000); tick();
 async function setPump(on){await fetch('/api/pump?on='+(on?1:0),{method:'POST'});tick();}
 async function saveCfg(){
+  if(!$('gap').reportValidity())return;
+  if(Number($('rly').value)!==loadedRelay){
+    if(loadedMode!==2||$('mode').value!=='2')return alert('请先保存为仅手动模式并关泵。');
+    if(!confirm('修改继电器触发方式前，请关泵并拔下水泵 USB。确认已断开水泵电源？'))return;
+  }
   const b=new URLSearchParams({dry:$('dry').value,wet:$('wet').value,max:$('max').value,gap:$('gap').value,
     start:$('start').value,dur:$('dur').value,level:$('lv').checked?1:0,rly:$('rly').value});
   if(Number($('mode').value)!==loadedMode)b.set('mode',$('mode').value);
   const r=await (await fetch('/api/config',{method:'POST',body:b})).json();
-  $('msg').textContent=r.ok?'参数已保存':'参数不合法'; loadedMode=null; $('saveParams').disabled=true; tick();
+  if(!r.ok)return alert(r.err==='blocked'?'仅可在手动关泵状态下更改继电器触发方式。':'请检查参数范围。');
+  $('msg').textContent='参数已保存'; loadedMode=null; $('saveParams').disabled=true; tick();
 }
 async function cal(w){await fetch('/api/cal?which='+w,{method:'POST'});$('msg').textContent='已标定'+(w=='dry'?'干点':'湿点');}
 async function scanWifi(){
@@ -182,19 +188,28 @@ static void handlePump() {
 
 static void handleConfig() {
   const String mode = s_http.arg("mode");
-  if (!s_http.hasArg("dry") || (s_http.hasArg("mode") && mode != "0" && mode != "1" && mode != "2")) {
+  const String relay = s_http.arg("rly");
+  uint16_t gap = g_cfg.minGapSec;
+  if (!s_http.hasArg("dry") ||
+      (s_http.hasArg("mode") && mode != "0" && mode != "1" && mode != "2") ||
+      (s_http.hasArg("rly") && relay != "0" && relay != "1") ||
+      (s_http.hasArg("gap") && !parseGapSeconds(s_http.arg("gap").c_str(), gap))) {
     s_http.send(400, "application/json", "{\"ok\":false}");
+    return;
+  }
+  const uint8_t nextMode = s_http.hasArg("mode") ? mode.toInt() : g_cfg.mode;
+  if (s_http.hasArg("rly") && !pumpSetPolarity(relay == "1", nextMode)) {
+    s_http.send(200, "application/json", "{\"ok\":false,\"err\":\"blocked\"}");
     return;
   }
 
   if (s_http.hasArg("dry"))   g_cfg.dryPct    = constrain(s_http.arg("dry").toInt(), 1, 99);
   if (s_http.hasArg("wet"))   g_cfg.wetPct    = constrain(s_http.arg("wet").toInt(), 2, 100);
   if (s_http.hasArg("max"))   g_cfg.maxRunSec = constrain(s_http.arg("max").toInt(), 5, 3600);
-  if (s_http.hasArg("gap"))   g_cfg.minGapSec = constrain(s_http.arg("gap").toInt(), 0, 86400);
-  if (s_http.hasArg("mode"))  g_cfg.mode      = mode.toInt();
+  g_cfg.minGapSec = gap;
+  g_cfg.mode = nextMode;
   if (s_http.hasArg("dur"))   g_cfg.schedDurSec = constrain(s_http.arg("dur").toInt(), 5, 3600);
   if (s_http.hasArg("level")) g_cfg.useLevel = (s_http.arg("level").toInt() != 0) ? 1 : 0;
-  if (s_http.hasArg("rly"))   g_cfg.relayActiveLow = (s_http.arg("rly").toInt() != 0) ? 1 : 0;
 
   if (s_http.hasArg("start")) {
     String t = s_http.arg("start");            /* "HH:MM" */

@@ -1,4 +1,4 @@
-"""LAN adapter for the ESP8266's existing 0.1.1 HTTP API. No MQTT writes."""
+"""LAN adapter for the ESP8266 HTTP API. No MQTT writes."""
 
 import ipaddress
 import json
@@ -14,7 +14,7 @@ PROFILE = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CPC357" / "board-ip.
 LAN = tuple(map(ipaddress.IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
 ACTIONS = {"host", "pump", "config", "cal", "scan", "wifi", "restart"}
 TIME = r"(?:[01][0-9]|2[0-3]):[0-5][0-9]"
-# gap is uint16_t in Cfg, even though the original HTML input allows 86400.
+# The board stores the cooldown in a uint16_t on both firmware versions.
 RANGES = {"dry": (1, 99), "wet": (2, 100), "max": (5, 3600), "gap": (0, 65535),
           "mode": (0, 2), "dur": (5, 3600), "rly": (0, 1), "level": (0, 1)}
 STATUS_KEYS = {"dry": "cdry", "wet": "cwet", "max": "cmax", "gap": "cgap", "level": "lv"}
@@ -105,7 +105,7 @@ def _status(host):
               "ap": (0, 1), "rssi": (-255, 0), "pause": (0, 4294967),
               "cool": (0, 65535), "max": RANGES["max"], "gap": RANGES["gap"]}
     limits.update({STATUS_KEYS.get(k, k): bounds for k, bounds in RANGES.items()})
-    if not (isinstance(s, dict) and s.get("ip") == host and s.get("ver") == "0.1.1"
+    if not (isinstance(s, dict) and s.get("ip") == host and s.get("ver") in ("0.1.1", "0.1.2")
             and all(_int(s.get(k), *bounds) for k, bounds in limits.items())
             and s["cdry"] < s["cwet"] and s["cmax"] == s["max"] and s["cgap"] == s["gap"]
             and type(s.get("temp")) in (float, int) and -40 <= s["temp"] <= 80

@@ -7,7 +7,7 @@
 #include <Arduino.h>
 
 #define FW_NAME    "ESP8266 Auto Irrigation"
-#define FW_VERSION "0.1.1"
+#define FW_VERSION "0.1.2"
 #define HOSTNAME   "irrigation"
 
 /* ---------------- 引脚定义（板子丝印 -> ESP8266 GPIO） ----------------

@@ -111,5 +111,33 @@ int main() {
     pumpStop();
     boot(EEPROM.stored, LOW);
   }
-  puts("PASS: manual/off on boot, preserved settings, relay order/polarity, dry and scheduled controls");
+  uint16_t gap = 60;
+  assert(parseGapSeconds("0", gap) && gap == 0);
+  assert(parseGapSeconds("65535", gap) && gap == 65535);
+  for (const char* invalid : {"65536", "86400", "4294967296", "-1", "", "1.5", "60s"}) {
+    assert(!parseGapSeconds(invalid, gap) && gap == 65535);
+  }
+
+  // Configuration changes must not start a pump or bypass its cooldown.
+  assert(!pumpSetPolarity(true, MODE_AUTO));
+  g_cfg.mode = MODE_SCHED;
+  assert(!pumpSetPolarity(true, MODE_MANUAL));
+  assert(pumpSetPolarity(false, MODE_SCHED));  // no change
+  g_cfg.mode = MODE_MANUAL;
+  armed = true;
+  assert(pumpStartForce("manual"));
+  assert(!pumpSetPolarity(true, MODE_MANUAL));
+  assert(pumpOn() && latch == HIGH && !g_cfg.relayActiveLow);
+  pumpStop();
+  assert(latch == LOW);
+  armed = false;
+  off = HIGH;
+  assert(pumpSetPolarity(true, MODE_MANUAL));
+  assert(!pumpOn() && latch == HIGH && g_cfg.relayActiveLow);
+  assert(!pumpStart("auto"));
+  off = LOW;
+  assert(pumpSetPolarity(false, MODE_MANUAL));
+  assert(!pumpOn() && latch == LOW && !g_cfg.relayActiveLow);
+  assert(!pumpStart("auto"));
+  puts("PASS: startup, settings, controls, cooldown bounds and relay polarity changes");
 }

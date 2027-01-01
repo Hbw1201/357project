@@ -7,6 +7,18 @@ Cfg g_cfg;
 #define EE_SIZE 512
 #define EE_ADDR 0
 
+bool parseGapSeconds(const char* text, uint16_t& seconds) {
+  if (!text || !*text) return false;
+  uint32_t value = 0;
+  for (; *text; ++text) {
+    if (*text < '0' || *text > '9') return false;
+    value = value * 10 + (*text - '0');
+    if (value > UINT16_MAX) return false;
+  }
+  seconds = static_cast<uint16_t>(value);
+  return true;
+}
+
 void cfgDefaults() {
   memset(&g_cfg, 0, sizeof(g_cfg));
   g_cfg.magic        = CFG_MAGIC;

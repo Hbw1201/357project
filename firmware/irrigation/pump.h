@@ -8,6 +8,7 @@ enum PumpFault : uint8_t {
 };
 
 void   pumpInit();
+bool   pumpSetPolarity(bool activeLow, uint8_t nextMode);
 void   pumpTick();                 /* 在 loop 中调用，负责缺水与超时保护 */
 bool   pumpStart(const char* why);      /* false = 被安全策略拒绝（含冷却） */
 bool   pumpStartForce(const char* why); /* 手动：跳过冷却，其余保护照旧 */

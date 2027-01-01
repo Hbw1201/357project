@@ -97,7 +97,12 @@ class LocalBridgeTest(unittest.TestCase):
     def request(self, path, method="GET", body=None, headers=None):
         conn = HTTPConnection(*self.local.server_address, timeout=4)
         try:
-            conn.request(method, path, body, headers or {})
+            # Send the complete fixture in one write. On Windows an early rejection
+            # can close the loopback socket between separate header and body writes.
+            chunks = []
+            with patch.object(conn, "send", chunks.append):
+                conn.request(method, path, body, headers or {})
+            conn.send(b"".join(chunks))
             res = conn.getresponse()
             data = res.read()
             if res.headers.get_content_type() == "application/json":
@@ -161,6 +166,15 @@ class LocalBridgeTest(unittest.TestCase):
         for body in (b"{", b"[]", b'{"on":0,"on":1}', b'{"on":1}' + b" " * 1200):
             self.assertEqual(self.request("/local/pump", "POST", body, self.headers)[0], 400)
         self.lan.assert_not_called()
+
+    def test_supported_firmware_versions_and_maximum_gap(self):
+        for version in ("0.1.1", "0.1.2"):
+            with self.subTest(version=version):
+                self.esp.state.update(ver=version, gap=65535, cgap=65535)
+                status = self.request("/local/status")[1]
+                self.assertTrue(status["online"])
+                self.assertEqual(status["status"]["ver"], version)
+                self.assertEqual(status["status"]["cgap"], 65535)
 
     def test_offline_or_wrong_board_fails_closed(self):
         self.esp.state["ver"] = "unknown"

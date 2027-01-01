@@ -14,6 +14,14 @@ static inline void relayWrite(bool on) {
   digitalWrite(PIN_RELAY, level ? HIGH : LOW);
 }
 
+bool pumpSetPolarity(bool activeLow, uint8_t nextMode) {
+  if (g_cfg.relayActiveLow == activeLow) return true;
+  if (s_on || g_cfg.mode != MODE_MANUAL || nextMode != MODE_MANUAL) return false;
+  g_cfg.relayActiveLow = activeLow;
+  relayWrite(false);
+  return true;
+}
+
 void pumpInit() {
   s_on = false;
   relayWrite(false);  /* 先预置关闭电平，再把引脚切为输出 */

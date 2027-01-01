@@ -38,7 +38,7 @@ uint16_t soilAdc() {
 }
 
 uint16_t soilPct() {
-  /* 电容式土壤传感器：越干 ADC 越大，故 dry 对应 0% */
+  /* 本机电阻式探头越干 ADC 越大，故 dry 对应 0% */
   int32_t v = (int32_t)soilAdc();
   int32_t lo = (int32_t)g_cfg.adcDry;   /* 0%   */
   int32_t hi = (int32_t)g_cfg.adcWet;   /* 100% */

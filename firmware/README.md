@@ -52,6 +52,12 @@ The serial monitor uses **115200 baud**. With MQTT configured, the board logs it
 
 Keep the [static broker address](../cloud/lab5-mqtt/README.md) in the ignored `local.h`. With that address attached, stopping and starting the VM requires no firmware upload. If the broker address changes, update `MQTT_BROKER_IP`, rebuild and flash once, then update the desktop SSH profile's `host.txt`. The board does not queue readings while the VM is offline.
 
+## Controller settings in 0.1.2
+
+The controller stores the automatic restart interval in a 16-bit field. The board page and desktop dashboard accept whole seconds from 0 to 65,535. An invalid interval leaves the previous settings intact.
+
+Keep the pump USB cable unplugged when changing relay polarity. Select Manual, stop the pump and save the mode first. The controller applies the new Off level immediately when the polarity changes. Verify the relay with the pump disconnected. The board cannot detect whether the USB cable is plugged in.
+
 ## Offline startup checks
 
 Run these checks from the repository root with a C++17 compiler.
@@ -61,4 +67,4 @@ g++ -std=c++17 -Ifirmware/tests firmware/tests/boot.cpp -o firmware/boot-test
 ./firmware/boot-test
 ```
 
-The test uses mock GPIO, EEPROM and clock functions. It covers 15 simulated startups, including both relay polarities, blank or invalid settings and restarts after explicit mode changes. It does not operate hardware.
+The test uses mock GPIO, EEPROM and clock functions. It covers 15 simulated startups, including both relay polarities, blank or invalid settings and restarts after explicit mode changes. It also checks cooldown limits and polarity changes without operating hardware.

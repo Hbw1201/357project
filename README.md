@@ -68,6 +68,8 @@ The board accepts no pump commands through MQTT. A cloud outage leaves local con
 
 ## Set up a live system
 
+The dashboard supports the 0.1.1 firmware used in the demonstration and the 0.1.2 source in this repository. Version 0.1.2 adds [checks for restart intervals and relay polarity](firmware/README.md#controller-settings-in-012). We verified these changes with a host simulator and a NodeMCU build. The recorded tests used 0.1.1.
+
 [View the prototype wiring diagram](firmware/smartfarm-wiring.svg) or check the [pin assignments](firmware/README.md#wiring-and-startup).
 
 On this prototype’s white USB lead, the **blue core goes to the red rail (+)** and the **red core goes to the blue rail (−)**. Check the polarity of any replacement lead.
@@ -103,6 +105,8 @@ python -m venv .venv
 .venv/bin/python -m pip install -r cloud/lab5-mqtt/requirements.txt
 .venv/bin/python -B -m unittest discover -s cloud/lab5-mqtt -v
 ```
+
+To check how the dashboard handles a failed board switch, run `node --test cloud/dashboard/test_controls.js` with Node.js 18 or newer. The dashboard itself runs without Node.js.
 
 On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`. Install a C++17 compiler and the Arduino dependencies to run the boot tests and compile the sketch.
 
