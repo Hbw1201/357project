@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352">
+  <title>Local irrigation and optional cloud history</title>
+  <desc>The dashboard communicates with the ESP8266 over local HTTP. The board sends readings to Google Cloud through MQTT. The desktop reads history over SSH.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#d9e6df"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="352" rx="18" fill="#f2f6f1"/>
+  <rect x="10" y="10" width="1180" height="332" rx="12" fill="url(#grid)"/>
+  <g stroke="#26725a" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M239 98H520m-11-9 11 9-11 9M250 89l-11 9 11 9M680 98H961m-11-9 11 9-11 9"/>
+    <path d="M1040 230v41q0 18-18 18H178q-18 0-18-18v-41" stroke-dasharray="7 8" stroke="#698d7e"/>
+    <path d="M151 240l9-11 9 11"/>
+  </g>
+  <rect x="425" y="260" width="350" height="56" rx="28" fill="#e1eedf"/>
+  <g fill="#103f33">
+    <circle cx="160" cy="98" r="55"/>
+    <circle cx="600" cy="98" r="55"/>
+    <circle cx="1040" cy="98" r="55"/>
+  </g>
+  <g stroke="#f5fcec" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="130" y="76" width="60" height="39" rx="4"/>
+    <path d="M160 115v9m-13 0h26"/>
+    <path d="M140 104l11-12 11 7 16-14" stroke="#cdf592"/>
+    <rect x="579" y="77" width="42" height="42" rx="5"/>
+    <path d="M588 69v8m12-8v8m12-8v8m-24 42v8m12-8v8m12-8v8m-41-41h8m-8 12h8m-8 12h8m42-24h8m-8 12h8m-8 12h8"/>
+    <rect x="591" y="89" width="18" height="18" rx="2" stroke="#cdf592"/>
+    <path d="M1023 113a15 15 0 0 1-4-29 20 20 0 0 1 38 4 13 13 0 0 1 0 26"/>
+    <g stroke="#cdf592">
+      <ellipse cx="1040" cy="100" rx="11" ry="4"/>
+      <path d="M1029 100v16a11 4 0 0 0 22 0v-16m-22 8a11 4 0 0 0 22 0"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" fill="#103f33">
+    <g font-size="29" font-weight="bold">
+      <text x="160" y="190">Dashboard</text>
+      <text x="600" y="190">ESP8266</text>
+      <text x="1040" y="190">Google Cloud</text>
+    </g>
+    <g font-size="23" font-weight="600">
+      <text x="380" y="79">Local HTTP</text>
+      <text x="820" y="79">MQTT</text>
+      <text x="600" y="296">Read-only history via SSH</text>
+    </g>
+    <g font-size="21" fill="#355e50">
+      <text x="380" y="134">Readings and controls</text>
+      <text x="820" y="134">Every 30 seconds</text>
+      <text x="600" y="222">Sensors, OLED and relay</text>
+    </g>
+  </g>
+</svg>
