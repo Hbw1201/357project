@@ -63,6 +63,8 @@ The board accepts no pump commands through MQTT. A cloud outage leaves local con
 
 [View the prototype wiring diagram](firmware/smartfarm-wiring.svg) or check the [pin assignments](firmware/README.md#wiring-and-startup).
 
+On this prototype’s white USB lead, the **blue core goes to the red rail (+)** and the **red core goes to the blue rail (−)**. Check the polarity of any replacement lead.
+
 **Keep the pump's separate USB supply disconnected during setup and restart checks.** Check the relay polarity on your hardware. The tested module uses an active-high input. Every boot starts in **Manual / Off**, including a restart after Automatic or Schedule mode.
 
 1. **Prepare the VM if you need history.** Follow the [broker and database guide](cloud/lab5-mqtt/README.md) to set up Mosquitto, MongoDB and one receiver. Use a restricted lab network. The VM is optional for local monitoring and control.

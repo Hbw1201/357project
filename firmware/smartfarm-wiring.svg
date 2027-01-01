@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1720 1040" width="1720" height="1040" font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc">
 <title id="title">SmartFarm prototype wiring</title>
-<desc id="desc">LoLin ESP8266. Soil AO to A0. SSD1306 SCL to D1 and SDA to D2. DHT11 DATA to D6. Both sensors and the display use 3V and G. D5 drives relay S. Orange links G to the inner blue rail. The power bank supplies the relay. Purple links the outer red rail to COM. Grey links NO to the red socket lead. Green links the inner blue rail to the black socket lead. NC is unused. The pump was unplugged during testing.</desc>
+<desc id="desc">LoLin ESP8266. Soil AO to A0. SSD1306 SCL to D1 and SDA to D2. DHT11 DATA to D6. Both sensors and the display use 3V and G. D5 drives relay S. Orange links G to the inner blue rail. On this prototype the white USB supply lead connects its blue core to the outer red rail (+) and its red core to the inner blue rail (−). Purple links the outer red rail to COM. Grey links NO to the red socket lead. Green links the inner blue rail to the black socket lead. NC is unused. The diagram shows the pump unplugged for setup.</desc>
 <defs>
 <linearGradient id="tin" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#a7afb2"/><stop offset=".52" stop-color="#f4f5ef"/><stop offset="1" stop-color="#8b969b"/></linearGradient>
 <linearGradient id="can" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#c2c8ca"/><stop offset=".52" stop-color="#eef1ef"/><stop offset="1" stop-color="#a4a9ac"/></linearGradient>
@@ -836,17 +836,17 @@
 <g id="bank-positive" >
 <path d="M1168 307H1154Q1144 307 1144 319V324Q1144 342 1125 342H1088" fill="none" stroke="#ffffff" stroke-width="15" />
 <path d="M1168 307H1154Q1144 307 1144 319V324Q1144 342 1125 342H1088" fill="none" stroke="#243542" stroke-width="10" />
-<path d="M1168 307H1154Q1144 307 1144 319V324Q1144 342 1125 342H1088" fill="none" stroke="#cd3744" stroke-width="8" />
+<path d="M1168 307H1154Q1144 307 1144 319V324Q1144 342 1125 342H1088" fill="none" stroke="#3676b2" stroke-width="8" />
 <path d="M1168 307H1154Q1144 307 1144 319V324Q1144 342 1125 342H1088" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".28" transform="translate(0,-2)"/>
-<circle cx="1088" cy="342" r="6.32" fill="#cd3744" stroke="#152632" stroke-width="2"/>
+<circle cx="1088" cy="342" r="6.32" fill="#3676b2" stroke="#152632" stroke-width="2"/>
 <circle cx="1088" cy="342" r="2.8" fill="#fff8e3" stroke="none" stroke-width="1"/>
 </g>
 <g id="bank-negative" >
 <path d="M1168 326V340Q1168 360 1149 360H1085Q1066 360 1066 342" fill="none" stroke="#ffffff" stroke-width="15" />
 <path d="M1168 326V340Q1168 360 1149 360H1085Q1066 360 1066 342" fill="none" stroke="#243542" stroke-width="10" />
-<path d="M1168 326V340Q1168 360 1149 360H1085Q1066 360 1066 342" fill="none" stroke="#3676b2" stroke-width="8" />
+<path d="M1168 326V340Q1168 360 1149 360H1085Q1066 360 1066 342" fill="none" stroke="#cd3744" stroke-width="8" />
 <path d="M1168 326V340Q1168 360 1149 360H1085Q1066 360 1066 342" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".28" transform="translate(0,-2)"/>
-<circle cx="1066" cy="342" r="6.32" fill="#3676b2" stroke="#152632" stroke-width="2"/>
+<circle cx="1066" cy="342" r="6.32" fill="#cd3744" stroke="#152632" stroke-width="2"/>
 <circle cx="1066" cy="342" r="2.8" fill="#fff8e3" stroke="none" stroke-width="1"/>
 </g>
 <rect x="1158" y="299" width="27" height="35" rx="7" fill="#e1e2d8" stroke="#91a0a4" stroke-width="1.6" />
@@ -991,18 +991,22 @@
 <circle cx="980" cy="378" r="3.15" fill="#fff8e3" stroke="none" stroke-width="1"/>
 </g>
 <g id="usb-lead-detail" >
-<text x="207" y="760" font-size="30" text-anchor="start" font-weight="700" fill="#172c37" >USB lead</text>
-<text x="207" y="795" font-size="24" text-anchor="start" font-weight="400" fill="#445d6a" >View with relay at left</text>
+<text x="207" y="760" font-size="30" text-anchor="start" font-weight="700" fill="#172c37" >White USB lead</text>
+<text x="207" y="795" font-size="24" text-anchor="start" font-weight="400" fill="#445d6a" >This prototype only</text>
 <path d="M255 833V871" fill="none" stroke="#596e7d" stroke-width="25" />
 <path d="M255 833V871" fill="none" stroke="#eff1eb" stroke-width="20" />
-<path d="M247 869Q229 879 229 902V923" fill="none" stroke="#c83141" stroke-width="11" />
-<path d="M263 869Q281 879 281 902V923" fill="none" stroke="#3470a9" stroke-width="11" />
+<path d="M247 869Q229 879 229 902V923" fill="none" stroke="#3676b2" stroke-width="11" />
+<path d="M263 869Q281 879 281 902V923" fill="none" stroke="#cd3744" stroke-width="11" />
 <rect x="236" y="855" width="38" height="31" rx="9" fill="#e6e7dc" stroke="#889894" stroke-width="1.6" />
 <rect x="215" y="913" width="28" height="47" rx="4" fill="#253341" stroke="#0a1720" stroke-width="2" />
 <rect x="225" y="960" width="8" height="23" rx="1" fill="url(#tin)" stroke="#8b9699" stroke-width="1" />
 <rect x="267" y="913" width="28" height="47" rx="4" fill="#253341" stroke="#0a1720" stroke-width="2" />
 <rect x="277" y="960" width="8" height="23" rx="1" fill="url(#tin)" stroke="#8b9699" stroke-width="1" />
-<text x="330" y="944" font-size="25" text-anchor="start" font-weight="600" fill="#972b36" >Left to outer red rail</text>
-<text x="330" y="984" font-size="25" text-anchor="start" font-weight="600" fill="#225581" >Right to inner blue rail</text>
+<text x="322" y="938" font-size="27" text-anchor="start" font-weight="700" fill="#225581" >Blue core</text>
+<path d="M462 929h38m-10 -9l10 9 -10 9" fill="none" stroke="#172c37" stroke-width="3" />
+<text x="519" y="938" font-size="27" text-anchor="start" font-weight="700" fill="#972b36" >Red rail (+)</text>
+<text x="322" y="988" font-size="27" text-anchor="start" font-weight="700" fill="#972b36" >Red core</text>
+<path d="M462 979h38m-10 -9l10 9 -10 9" fill="none" stroke="#172c37" stroke-width="3" />
+<text x="519" y="988" font-size="27" text-anchor="start" font-weight="700" fill="#225581" >Blue rail (−)</text>
 </g>
 </svg>
