@@ -4,7 +4,7 @@
 
 SmartFarm lets volunteers check a planter's moisture, review recent readings and operate a pump from one local dashboard. The ESP8266 controls the relay at the planter. Google Cloud stores a separate history so the next volunteer can see what happened while the dashboard was closed.
 
-The project supports the upkeep of shared green spaces under **SDG 11**. Water savings, plant health and actual water flow have not been measured.
+The project supports the upkeep of shared green spaces under **SDG 11**. Volunteers can check whether moisture rose after watering before deciding to repeat a cycle. We observed water delivery in the manual demonstration. We have not measured water savings or plant growth.
 
 ## Try it in a minute
 
@@ -23,6 +23,13 @@ Select points on the chart to replay 12 anonymised readings from a damp-tissue t
 ![Relative soil moisture during the damp-tissue test](cloud/dashboard/evidence/soil-response-2026-12-20.svg)
 
 [Recorded samples (CSV)](cloud/dashboard/evidence/soil-response-2026-12-20.csv) · [Test method and limitations](cloud/dashboard/evidence/soil-response-2026-12-20.md)
+
+## Manual watering and cloud monitoring
+
+We filmed two sessions on 1 January 2027.
+
+- **Manual watering (00:34–01:01).** Two sponges held the probe in shredded tissue to simulate soil. We used the local dashboard to start the pump with a five-second limit. Water reached the tissue. The relative moisture reading rose from 0% to 67% and reached 100% as the dashboard showed **Off** and a timeout alert. A later reading was 92%. The video shows water delivery but provides no measurement of volume.
+- **Cloud monitoring (01:02–01:36).** In a separate session, the cloud dashboard showed 15 readings from 22:07:45 to 22:14:45 MYT. All 15 showed 79% moisture. The last two timestamps, 22:14:15 and 22:14:45, were 30 seconds apart. This session illustrates the reporting interval independently of the watering test.
 
 ## Automatic relay test
 
