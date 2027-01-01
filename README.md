@@ -1,7 +1,8 @@
 ![SmartFarm — Irrigation for shared urban gardens. CPC357, Universiti Sains Malaysia.](docs/assets/smartfarm.svg)
 
 <p align="center">
-  <a href="#quick-start"><strong>Demo</strong></a> ·
+  <a href="https://youtu.be/IvXvenrldNM"><strong>▶ Video</strong></a> ·
+  <a href="#quick-start">Demo</a> ·
   <a href="#prototype">Hardware</a> ·
   <a href="#architecture">Design</a> ·
   <a href="#test-results">Tests</a> ·
@@ -10,7 +11,14 @@
 
 **SmartFarm** helps garden volunteers decide when to water a shared planter. Check the moisture reading, start the pump and see how the reading changes. The ESP8266 controls watering locally. An optional Google Cloud archive keeps a history for the next volunteer.
 
-[![SmartFarm dashboard in rehearsal mode, showing the recorded 50% moisture peak, 29°C air temperature, 30% humidity and the pump command set to Off.](docs/assets/dashboard.png)](cloud/dashboard/README.md#try-the-recorded-run)
+[![Watch SmartFarm on YouTube — hardware setup, manual watering and cloud monitoring in 1 minute 36 seconds.](https://i.ytimg.com/vi/IvXvenrldNM/maxresdefault.jpg)](https://youtu.be/IvXvenrldNM)
+
+<p align="center">
+  <a href="https://youtu.be/IvXvenrldNM"><strong>▶ Watch on YouTube · 1:36</strong></a><br>
+  <a href="https://youtu.be/IvXvenrldNM?t=0">0:00 Hardware</a> ·
+  <a href="https://youtu.be/IvXvenrldNM?t=34">0:34 Watering</a> ·
+  <a href="https://youtu.be/IvXvenrldNM?t=62">1:02 Cloud</a>
+</p>
 
 ## Quick start
 
@@ -23,6 +31,8 @@ python -I -B cloud/dashboard/open_dashboard.py --rehearsal
 ```
 
 On Windows, you can also double-click **Rehearse Dashboard.cmd** in `cloud/dashboard`. Use `python3` if needed. Keep the terminal open and visit [the local demo](http://127.0.0.1:8357/?rehearsal=1) if the browser does not open.
+
+[![SmartFarm dashboard in rehearsal mode, showing the recorded 50% moisture peak, 29°C air temperature, 30% humidity and the pump command set to Off.](docs/assets/dashboard.png)](cloud/dashboard/README.md#try-the-recorded-run)
 
 **Select the first peak** on the chart. The sample received at 22:49:49 MYT shows 50% moisture, up from 0% after damp tissue touched the probe. Step through the remaining samples to watch it return to 0%. The controls are simulated. Press **Ctrl+C** in the terminal to stop the demo.
 
@@ -56,8 +66,8 @@ Every restart returns the controller to **Manual / Off**. The OLED and dashboard
 
 | Test | Observation |
 | --- | --- |
-| Manual watering | Water reached the shredded tissue. With a 5-second limit, moisture rose from 0% to 67%, then reached 100% as the dashboard showed **Off** and a timeout alert. A later reading was 92%. |
-| Cloud monitoring | In a separate session, all 15 readings showed 79% from 22:07:45 to 22:14:45 MYT. The last two arrived 30 seconds apart. |
+| [Manual watering](https://youtu.be/IvXvenrldNM?t=34) | Water reached the shredded tissue. With a 5-second limit, moisture rose from 0% to 67%, then reached 100% as the dashboard showed **Off** and a timeout alert. A later reading was 92%. |
+| [Cloud monitoring](https://youtu.be/IvXvenrldNM?t=62) | In a separate session, all 15 readings showed 79% from 22:07:45 to 22:14:45 MYT. The last two arrived 30 seconds apart. |
 | [Automatic relay](cloud/dashboard/evidence/relay-response-2026-12-25.md) | With thresholds set to 20% and 40%, the first **On** sample at 7% and the next **Off** sample at 49% were 3.199 seconds apart. [108 samples](cloud/dashboard/evidence/relay-response-2026-12-25.csv) |
 | [VM restart](cloud/dashboard/evidence/vm-restart-2026-12-25.md) | After a full stop and start, the VM kept its static IP and the receiver resumed automatically. All three readings matched the local dashboard. [3 samples](cloud/dashboard/evidence/vm-restart-2026-12-25.csv) |
 | [Damp tissue](cloud/dashboard/evidence/soil-response-2026-12-20.md) | The probe reading rose to 50% and returned to 0% with the pump supply disconnected. The demo replays these [12 samples](cloud/dashboard/evidence/soil-response-2026-12-20.csv). |
